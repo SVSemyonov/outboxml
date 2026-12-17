@@ -353,7 +353,7 @@ class DataDrift(DataReviewerComponent):
         p = h / data.shape[0]
 
         e = np.append(e, np.nan)
-        p = np.append(p, data.sum() / data.shape[0])
+        p = np.append(p, data.isna().sum() / data.shape[0])
         return e, p
 
     def _full_calculation(self, base_data: pd.DataFrame, control_data: pd.DataFrame)->pd.DataFrame:
